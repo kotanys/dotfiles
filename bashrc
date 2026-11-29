@@ -171,6 +171,9 @@ fi
 alias ды=ls
 alias дд=ll
 alias учше=exit
-alias св=cd
+св() {
+    [[ $1 == "юю" ]] && set -- .. 
+    cd "$@"
+}
 alias сфе=cat
 alias мшь=vim

@@ -14,6 +14,7 @@ return {
         },
         heading = {
             position = 'inline',
+            icons = { '▌ ', '┃ ', '- ', '· ', '', '' },
         },
         bullet = {
             icons = { '•', '◦', '‣', '⁃', '·' },

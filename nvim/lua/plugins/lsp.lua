@@ -65,15 +65,10 @@ function SetupLsps()
         }
     })
 
-    local has_pses_bundle
+    local has_pses_bundle = require('mason-registry').is_installed('powershell-editor-services')
     lsp_enable("powershell_es", {
-        bundle_path = (function()
-            has_pses_bundle = require('mason-registry').is_installed('powershell-editor-services')
-            if has_pses_bundle then
-                return vim.fn.stdpath("data")
-                    .. '/mason/packages/powershell-editor-services/PowerShellEditorServices'
-            end
-        end)(),
+        bundle_path = has_pses_bundle and vim.fn.stdpath("data")
+            .. '/mason/packages/powershell-editor-services/PowerShellEditorServices',
         on_init = function()
             if not has_pses_bundle then
                 vim.notify(
@@ -154,6 +149,12 @@ function SetupLsps()
     lsp_enable("cssls")
     lsp_enable("ts_ls")
     lsp_enable("tinymist")
+
+    lsp_enable("vhdl_ls", {
+        on_init = function(client)
+            client.server_capabilities.semanticTokensProvider = nil
+        end,
+    })
 
     local old_on_attach_clangd = vim.lsp.config.clangd.on_attach
     lsp_enable("clangd", {

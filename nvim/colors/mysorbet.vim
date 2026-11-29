@@ -38,3 +38,4 @@ hi link @lsp.type.decorator.python Special
 hi link @property.json Statement
 
 hi link @keyword.debug.vhdl Statement
+hi link @constant.builtin.vhdl Constant

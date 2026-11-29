@@ -25,6 +25,7 @@ vim.opt.laststatus = 3
 vim.opt.updatetime = 100
 vim.opt.pumheight = 12      -- i.e. popup menu height
 vim.opt.wrap = false
+vim.opt.linebreak = true
 vim.opt.smoothscroll = true -- scroll inside of line if it's wrapped
 vim.opt.scrolloff = 3       -- make that many lines always above and below the cursor
 vim.opt.winborder = "rounded"
