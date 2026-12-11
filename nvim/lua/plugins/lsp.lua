@@ -8,6 +8,10 @@ local function lsp_enable(lsp, config)
     vim.lsp.enable(lsp)
 end
 
+local function no_semantic_tokens(client)
+    client.server_capabilities.semanticTokensProvider = nil
+end
+
 local function setup_gopls()
     lsp_enable('gopls', {
         settings = {
@@ -149,12 +153,9 @@ function SetupLsps()
     lsp_enable("cssls")
     lsp_enable("ts_ls")
     lsp_enable("tinymist")
+    lsp_enable('ansiblels', { on_init = no_semantic_tokens })
 
-    lsp_enable("vhdl_ls", {
-        on_init = function(client)
-            client.server_capabilities.semanticTokensProvider = nil
-        end,
-    })
+    lsp_enable("vhdl_ls", { on_init = no_semantic_tokens })
 
     local old_on_attach_clangd = vim.lsp.config.clangd.on_attach
     lsp_enable("clangd", {
@@ -174,6 +175,8 @@ function SetupLsps()
         cmd = { "clangd", "--clang-tidy", "--pch-storage=memory", "--fallback-style=Google" },
     })
 
+
+    lsp_enable("scilab_ls")
 
     vim.api.nvim_create_user_command("LspInfo", ":checkhealth vim.lsp", {})
     vim.api.nvim_create_user_command("LspLog", ":sp " .. vim.fn.stdpath("state") .. "/lsp.log", {})
