@@ -1,1 +1,4 @@
 __pycache__
+
+# 3rd party skills I don't want to vendor
+/ponytail*
