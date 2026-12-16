@@ -1,0 +1,4 @@
+# lsusb lists ids in idVendor:idProduct format
+
+# MosArt Semiconductor Corp. 2.4G Keyboard Mouse
+ACTION=="add", SUBSYSTEM=="usb", DRIVERS=="usb", ATTRS{idVendor}=="062a", ATTRS{idProduct}=="5918", ATTR{power/wakeup}="disabled"

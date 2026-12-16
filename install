@@ -96,6 +96,21 @@ install_xcompose() {
     }
 }
 
+install_udev() {
+    [[ -w /etc/udev/rules.d ]] || {
+        echo "No permission to write to /etc/udev/rules.d" >&2
+        return 1
+    }
+
+    echo -n "Copy udev rules to /etc/udev/rules.d/"
+    ask-yn && {
+        local rule
+        for rule in ./udev/*; do
+            cp "$rule" "/etc/udev/rules.d/$(basename "$rule")"
+        done
+    }
+}
+
 YES=false
 HELP=false
 ARGS_BAD=false
